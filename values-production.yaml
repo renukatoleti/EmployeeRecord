@@ -1,0 +1,27 @@
+# Production override values for staff-system
+
+# Higher replica counts for production
+backend:
+  replicaCount: 5
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 200m
+      memory: 256Mi
+
+frontend:
+  replicaCount: 3
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+# Production database with more storage
+database:
+  storage: 10Gi
+  password: production_secure_password_456

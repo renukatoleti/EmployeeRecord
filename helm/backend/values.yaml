@@ -1,0 +1,25 @@
+replicaCount: 2
+
+image:
+  repository: staff-api
+  tag: latest
+  pullPolicy: Never
+
+service:
+  type: LoadBalancer
+  port: 8080
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+database:
+  host: postgres
+  port: 5432
+
+secrets:
+  name: db-credentials
